@@ -550,3 +550,20 @@ html[data-motion=paused] .portfolio-page *,html[data-motion=paused] .portfolio-p
  color: var(--folio-copy);
 }
 .portfolio-page .bio-story p + p {margin-top: 1.5em}
+.bio-story .bio-emoji {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: .9em;
+  line-height: 1;
+  vertical-align: -.04em;
+}
+@media (max-width: 640px) {
+  .portfolio-page .biography .bio-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .portfolio-page .bio-story p {
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  .portfolio-page .bio-story p + p {margin-top: 1.15em}
+}
