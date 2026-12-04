@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: siteName,
     description: siteDescription,
     icons: {
-        icon: {url: '/icons/favicon-96x96.png', type: 'image/png', sizes: '96x96'},
+        icon: {url: '/icons/slate-folded-n-96.png?mark=2', type: 'image/png', sizes: '96x96'},
         apple: {url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png'},
     },
     metadataBase: new URL(siteOrigin),

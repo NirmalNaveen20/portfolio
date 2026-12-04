@@ -71,7 +71,8 @@ html:is(.light,.dark) .portfolio-page :is(.journal-filters button[aria-pressed=t
 .portfolio-page .site-header.compact-header {width:min(302px,calc(100% - 20px))}
 .portfolio-page .compact-header .header-inner.wrap {margin-inline:10px;gap:8px}
 .portfolio-page .header-actions {flex-shrink:0;align-items:center;gap:5px}
-.portfolio-page .nav-avatar {border-radius:50%;width:35px;height:35px;object-fit:cover;flex:none;border:1px solid #7996a95e}
+.portfolio-page .nav-logo {flex:none}
+html.dark .portfolio-page .nav-logo {filter: invert(1) hue-rotate(170deg)}
 .portfolio-page .brand {min-width:0}
 .portfolio-page .brand>span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .portfolio-page .theme-switch {width:36px;height:36px;flex:none}

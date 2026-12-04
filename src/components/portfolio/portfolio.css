@@ -327,7 +327,7 @@ html[data-motion=paused] .portfolio-page *,html[data-motion=paused] .portfolio-p
   box-shadow: 0 6px 30px #131b2310;
 }
 .portfolio-page .header-inner.wrap {height: 60px; margin: 0 12px; gap: 14px}
-.portfolio-page .nav-avatar {width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: 50% 32%}
+.portfolio-page .nav-logo {width:24px;height:24px;display:block}
 .portfolio-page .brand {gap: 8px}
 .portfolio-page .site-header nav a {color: #464b50}
 .portfolio-page .site-header nav a:is(:hover,[aria-current]) {color: #124b72}
