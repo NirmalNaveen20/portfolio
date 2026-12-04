@@ -1,7 +1,7 @@
 export const siteOrigin = 'https://www.nirmalchandrasiri.com';
 export const siteName = 'Nirmal Chandrasiri';
 export const siteTitle = `${siteName} | SaaS Operations Engineer`;
-export const siteDescription = 'Nirmal Chandrasiri is a SaaS Operations Engineer working in cloud infrastructure, automation, and observability. Explore his experience and engineering articles.';
+export const siteDescription = 'Explore Nirmal Chandrasiri’s engineering portfolio, from cloud infrastructure and SaaS operations to hands-on projects and articles on automation and observability.';
 
 export const siteShareImage = {
   url: '/og-image.png',
