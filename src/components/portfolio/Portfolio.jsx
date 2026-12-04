@@ -1,7 +1,6 @@
 "use client";
 import React,{useEffect,useState} from 'react';
 import {ArrowUpRight,Download} from 'lucide-react';
-import Link from 'next/link';
 import {profile,career,skills} from './content/portfolio.js';
 import extras from './content/extras.json';
 import {HeroLight,OperationsMotion,useScrollMotion} from './Motion.jsx';
@@ -41,8 +40,15 @@ function About() {
    <div className="wrap bio-layout">
     <h2>About me</h2>
     <div className="bio-story">
-     {profile.bio.map(paragraph=><p key={paragraph}>{paragraph}</p>)}
-     <Link className="profile-index-link bio-project-link" href="/projects">View engineering projects</Link>
+     {profile.bio.map(paragraph => (
+      <p key={paragraph}>
+       {paragraph.split(/ ([♔🎶😄])/u).map((part, index) =>
+        index % 2 === 0 ? part : (
+         <React.Fragment key={index}>{'\u00a0'}<span className="bio-emoji">{part}</span></React.Fragment>
+        )
+       )}
+      </p>
+     ))}
     </div>
    </div>
   </section>
