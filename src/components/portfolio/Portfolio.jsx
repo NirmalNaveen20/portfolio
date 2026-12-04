@@ -51,7 +51,7 @@ function About() {
 }
 
 function Journey(){const [expanded,setExpanded]=useState(null);return <section className="journey section wrap live-history" id="journey">
- <div className="section-heading" data-reveal><h2>Journey</h2><Link className="profile-index-link" href="/work">View work experience</Link></div>
+ <div className="section-heading" data-reveal><h2>Journey</h2></div>
  <div className="timeline">{career.map((job,i)=><article className={'career-row '+(expanded===i?'expanded':'')} key={job.company} data-reveal style={{'--reveal-delay':`${i*55}ms`}}>
   <div className="journey-summary">
    <a className={'company-logo company-'+job.company.toLowerCase().replaceAll(' ','-')} href={job.url} {...external} aria-label={job.company}>
