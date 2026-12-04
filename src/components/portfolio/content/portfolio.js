@@ -97,7 +97,7 @@ export const career = [
     "company": "Sysco LABS",
     "url": "https://syscolabs.lk/",
     "team": "Enterprise Datadog Monitoring Team",
-    "role": "Intern - DevOps Engineer",
+    "role": "Intern · DevOps Engineer",
     "period": "2024 Jan - Jul 2024",
     "label": "The foundations",
     "description": "Built Datadog dashboards and network monitors for the enterprise monitoring team. Automated monitor deployment with Terraform, integrated Nutanix cluster metrics through SNMP, and wrote browser tests for key application workflows.",
