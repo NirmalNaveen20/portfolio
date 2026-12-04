@@ -1,60 +1,34 @@
-# Nirmal Chandrasiri Portfolio
+# Nirmal Chandrasiri | Engineering Portfolio
 
-Personal portfolio built with Next.js and React. The homepage includes a blue interactive hero, career and education history, tools, credentials, blog links, and a contact form. Existing MDX blog, project, and work pages are preserved.
+My work focuses on keeping SaaS platforms reliable in production. This portfolio brings together my experience in cloud operations and site reliability engineering, projects in infrastructure monitoring, and writing about automation and AI in day to day operations.
 
-## Local setup
+[Visit the portfolio](https://www.nirmalchandrasiri.com) · [Experience](https://www.nirmalchandrasiri.com/work) · [Projects](https://www.nirmalchandrasiri.com/projects) · [Engineering blog](https://www.nirmalchandrasiri.com/blog)
 
-Use Node.js 22 LTS. Open this repository folder in VS Code, then run:
+## Inside the portfolio
 
-```sh
-npm ci
-npm run dev
-```
+The homepage introduces my background, the services I offer, my credentials, and the tools I use. An expandable career timeline describes my responsibilities in each role.
 
-Open http://localhost:3000. Edit `src/components/portfolio/Portfolio.jsx` to change the homepage; the browser updates automatically.
+The project archive goes deeper into specific engineering problems, including monitoring a Kubernetes deployment and integrating Nutanix with SNMP. The blog covers topics such as Kubernetes deployment strategies, monitoring background jobs, reducing alert noise, and using AI to draft incident reports.
 
-If the Windows npm launcher reports a missing `npm-cli.js`, use the installed Node.js npm directly in PowerShell:
+## How the site is built
 
-```powershell
-node 'C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js' ci --cache .npm-cache --registry https://registry.npmjs.org
-node 'C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js' run dev
-```
-
-To check a production build locally:
-
-```sh
-npm run build
-npm start
-```
-
-## Where to edit
-
-| Content | Location |
+| Technology | Role in the portfolio |
 | --- | --- |
-| Homepage sections | `src/components/portfolio/Portfolio.jsx` |
-| Biography, career, education, tools | `src/components/portfolio/content/portfolio.js` |
-| Credentials, homepage blog links, social profiles | `src/components/portfolio/content/extras.json` |
-| Homepage styling and responsive layouts | `src/components/portfolio/portfolio.css` |
-| Hero and scrolling animations | `src/components/portfolio/HeroWaves.jsx`, `Motion.jsx`, `TopicIcon.jsx` |
-| Contact form and public form identifier | `src/components/portfolio/ContactForm.jsx`, `content/contact.js` |
-| Homepage images, logos, and font | `public/assets/` |
-| Full blog, project, and work content | `src/data/` |
+| Next.js 15 and React 19 | The App Router connects the homepage with the work, project, and blog archives. React components power the career timeline, theme switch, and contact form. |
+| TypeScript and JavaScript | TypeScript handles routes and article metadata. The homepage pairs JSX components with profile and career data kept separately from the layout. |
+| MDX | Engineering articles live alongside the code. Next.js generates article paths from the posts, and the article template builds a table of contents from their headings. |
+| remark-gfm and rehype-highlight | Articles support GitHub-style Markdown tables and syntax-highlighted code examples. |
+| Tailwind CSS 4 and custom CSS | Shared theme colors and responsive styles carry the slate and blue palette across the navigation, service cards, and article pages. |
+| Web3Forms and hCaptcha | The contact form collects project enquiries and verifies submissions before sending them. |
 
-The homepage styles are scoped so existing article and project layouts keep their own styling. Motion respects the visitor's reduced-motion preference.
+The transparent Folded N ties the header to the browser favicon. Light and dark themes carry through the site, and the animated divider beneath the hero becomes static when a visitor prefers reduced motion. Each blog post has its own canonical URL, social preview metadata, and structured article data. The site also publishes a [sitemap](https://www.nirmalchandrasiri.com/sitemap.xml).
 
-## Preview before production
+## Where the content lives
 
-The production branch is `main`. Develop on `feature/portfolio-blue-redesign` and open a pull request targeting `main`.
-
-1. Push the feature branch to GitHub.
-2. Check the Vercel deployment linked to that branch or pull request. In Vercel, confirm this repository is connected and the Production Branch is `main`.
-3. Review the preview on desktop, phone, and tablet. Check navigation, article links, images, and the contact form.
-4. Merge the pull request into `main` only after reviewing the preview. With the Git integration configured, that merge triggers the production deployment.
-
-Keep the Vercel framework preset as Next.js, with the repository root as the Root Directory and the framework's default build/output settings. Do not upload the separate standalone HTML or Vite build into this repository.
-
-## Contact form
-
-The homepage uses Web3Forms with a public access key and hCaptcha. No server secret is required in the repository. Enable the corresponding spam protection in the Web3Forms dashboard. CAPTCHA verification and real message delivery must be checked on the hosted preview; local automated checks should mock the service and must not send email.
-
-The existing free-plan account controls submission limits. This repository does not require a paid form subscription.
+| To update | Start here |
+| --- | --- |
+| Biography and career timeline | [Profile data](src/components/portfolio/content/portfolio.js) |
+| Credentials and social links | [Additional portfolio content](src/components/portfolio/content/extras.json) |
+| Homepage layout and services | [Portfolio](src/components/portfolio/Portfolio.jsx) and [Services](src/components/portfolio/Services.jsx) |
+| Articles and case studies | [Blog posts](src/data/blog/), [projects](src/data/projects/), and [work experience](src/data/work/) |
+| Colors, typography, and responsive layout | [Portfolio theme](src/app/portfolio-theme.css) and [component styles](src/components/portfolio/portfolio.css) |
