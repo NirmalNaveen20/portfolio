@@ -39,7 +39,7 @@ export function Header({inner=false}){
  useEffect(()=>{const escape=e=>{if(e.key==='Escape'&&open){setOpen(false);toggle.current?.focus();}};document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape);},[open]);
  useEffect(()=>{const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)setActive(e.target.id);});},{rootMargin:'-15% 0px -60% 0px'});document.querySelectorAll('main > section[id]').forEach(el=>observer.observe(el));return()=>observer.disconnect();},[]);
  return <header className={`site-header ${collapsed?"compact-header":""} ${open?"menu-open":""}`}><div className="header-inner wrap">
-  <a className="brand" href={inner?"/":"#top"} title="Back to home"><img className="nav-avatar" src="/assets/nirmal-professional-avatar.webp" width="36" height="36" alt=""/><span>Nirmal Chandrasiri</span></a>
+  <a className="brand" href={inner?"/":"#top"} title="Back to home"><img className="nav-logo" src="/favicon.svg?slate-mark" width="24" height="24" alt=""/><span>Nirmal Chandrasiri</span></a>
   <nav id="main-navigation" aria-label="Main navigation" className={open?'open':''} inert={collapsed||(mobile&&!open)}>
    {navigation.map(({label, section, page})=>{
     const href=inner ? (page ?? `/#${section}`) : `#${section}`;
