@@ -367,44 +367,45 @@ html:is(.light,.dark) .portfolio-page header.site-header nav a:is(:hover,:focus-
  .footer-topics {display:flex;flex-wrap:wrap}
 }
 
-/* Soft moving colour fields are contained within the opening section. */
+/* Glacier orbs sit behind the portrait and copy in the opening section. */
 .portfolio-page .hero-color-wash {
- --wash-blue:rgba(129,178,209,.38);
- --wash-slate:rgba(151,170,189,.24);
- --wash-pearl:rgba(191,209,211,.36);
- position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+ --steel:var(--folio-line);
+ --orb-blue:color-mix(in srgb,var(--folio-blue) 32%,var(--folio-tint));
+ --ice:var(--folio-tint);
+ position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;
  background:var(--folio-page);
- mask-image:linear-gradient(#000 70%,transparent 100%);
+ mask-image:linear-gradient(#000 68%,transparent);
 }
 html.dark .portfolio-page .hero-color-wash {
- --wash-blue:rgba(55,103,136,.32);
- --wash-slate:rgba(99,110,137,.19);
- --wash-pearl:rgba(75,122,130,.22);
+ --ice:color-mix(in srgb,var(--folio-blue) 38%,var(--folio-line));
 }
 .hero-color-wash span {
- position:absolute;inset:-25%;
- animation:hero-wash-drift 28s ease-in-out infinite alternate;
- animation-play-state:paused;
+ position:absolute; inset:-12%; opacity:.8;
+ animation:glacier-orbit 18s ease-in-out infinite alternate paused;
 }
-.hero-color-wash .hero-wash-blue {
- background:radial-gradient(ellipse at 25% 38%,var(--wash-blue),transparent 59%);
+.hero-wash-blue {
+ background:radial-gradient(ellipse 37% 41% at 31% 46%,var(--steel),transparent 99%);
 }
 .hero-color-wash .hero-wash-slate {
- background:radial-gradient(ellipse at 78% 25%,var(--wash-slate),transparent 56%);
- animation-duration:36s;animation-delay:-12s;animation-direction:alternate-reverse;
+ background:radial-gradient(ellipse 32% 44% at 60% 44%,var(--orb-blue),transparent 99%);
+ animation-duration:22s; animation-delay:-8s; animation-direction:alternate-reverse;
 }
 .hero-color-wash .hero-wash-pearl {
- background:radial-gradient(ellipse at 52% 76%,var(--wash-pearl),transparent 55%);
- animation-duration:32s;animation-delay:-20s;
+ background:radial-gradient(ellipse 21% 29% at 62% 40%,var(--ice),transparent 99%);
+ animation-duration:16s; animation-delay:-5s;
+}
+.hero-color-wash::after {
+ content:""; position:absolute; inset:0; opacity:.15;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23888' filter='url(%23g)' d='M0 0h128v128H0z'/%3E%3C/svg%3E");
 }
 .hero-color-wash[data-active="true"] span {animation-play-state:running}
-@keyframes hero-wash-drift {
- 0% {transform:translate(-6%,-4%) scale(1);opacity:.68}
- 50% {transform:translate(8%,3%) scale(1.12);opacity:1}
- 100% {transform:translate(2%,8%) scale(1.04);opacity:.78}
+@keyframes glacier-orbit {
+ 0% {transform:translate(-7%,3%) scale(.94)}
+ 45% {transform:translate(2%,-5%) scale(1.08)}
+ 100% {transform:translate(8%,4%) scale(1)}
 }
 @media(prefers-reduced-motion:reduce) {
- .hero-color-wash span {animation:none;opacity:.8}
+ .hero-color-wash span {animation:none}
 }
 
 /* A quiet code rail follows the portrait edge and the footer's fine rules. */
