@@ -20,7 +20,6 @@ function Hero() {
    <HeroLight/>
    <div className="intro-layout wrap">
     <div className="intro-type">
-     <p className="role-line">{profile.role}</p>
      <h1 aria-label="Hello! I’m Nirmal"><span className="hero-line"><b>Hello!</b></span><span className="hero-line"><b>I’m Nirmal</b></span></h1>
      <p className="intro-summary">Focused on reliable systems and simpler operations. Combining hands-on cloud experience with automation, observability, and a growing interest&nbsp;in&nbsp;AI.</p>
 
