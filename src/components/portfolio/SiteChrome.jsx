@@ -39,7 +39,13 @@ export function Header({inner=false}){
  useEffect(()=>{const escape=e=>{if(e.key==='Escape'&&open){setOpen(false);toggle.current?.focus();}};document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape);},[open]);
  useEffect(()=>{const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)setActive(e.target.id);});},{rootMargin:'-15% 0px -60% 0px'});document.querySelectorAll('main > section[id]').forEach(el=>observer.observe(el));return()=>observer.disconnect();},[]);
  return <header className={`site-header ${collapsed?"compact-header":""} ${open?"menu-open":""}`}><div className="header-inner wrap">
-  <a className="brand" href={inner?"/":"#top"} title="Back to home"><img className="nav-logo" src="/favicon.svg?slate-mark" width="24" height="24" alt=""/><span>Nirmal Chandrasiri</span></a>
+  <a className="brand" href={inner?"/":"#top"} title="Back to home">
+   <svg className="nav-logo" viewBox="7 7 50 50" width="24" height="24" aria-hidden="true">
+    <path fill="#182A39" d="M12 20l10-7v31l-10 7zm30-1 10-7v32l-10 7z"/>
+    <path className="nav-logo-fold" fill="#576D80" d="m12 20 10-7 30 31-10 7z"/>
+   </svg>
+   <span>Nirmal Chandrasiri</span>
+  </a>
   <nav id="main-navigation" aria-label="Main navigation" className={open?'open':''} inert={collapsed||(mobile&&!open)}>
    {navigation.map(({label, section, page})=>{
     const href=inner ? (page ?? `/#${section}`) : `#${section}`;

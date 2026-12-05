@@ -72,6 +72,15 @@ html:is(.light,.dark) .portfolio-page :is(.journal-filters button[aria-pressed=t
 .portfolio-page .compact-header .header-inner.wrap {margin-inline:10px;gap:8px}
 .portfolio-page .header-actions {flex-shrink:0;align-items:center;gap:5px}
 .portfolio-page .nav-logo {flex:none}
+@media (prefers-reduced-motion:no-preference) {
+ .brand .nav-logo, .brand .nav-logo-fold {
+  transform-origin:center;
+  transition:transform .85s cubic-bezier(.45,0,.18,1);
+ }
+ .brand .nav-logo-fold {transform-box:fill-box}
+ .brand:is(:hover,:focus-visible) .nav-logo {transform:rotate(180deg)}
+ .brand:is(:hover,:focus-visible) .nav-logo-fold {transform:rotate(-540deg)}
+}
 html.dark .portfolio-page .nav-logo {filter: invert(1) hue-rotate(170deg)}
 .portfolio-page .brand {min-width:0}
 .portfolio-page .brand>span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
