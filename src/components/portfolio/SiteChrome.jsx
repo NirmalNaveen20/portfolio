@@ -9,7 +9,7 @@ const external={target:"_blank",rel:"noopener noreferrer"};
 const navigation = [
  {label:'About', section:'about'},
  {label:'Services', section:'services'},
- {label:'Experience', section:'journey', page:'/work'},
+ {label:'Experience', section:'journey'},
  {label:'Blog', section:'blog', page:'/blog'},
  {label:'Credentials', section:'credentials'},
 ];

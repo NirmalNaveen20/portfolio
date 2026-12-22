@@ -3,7 +3,6 @@ import "./globals.css";
 import "./portfolio-theme.css";
 import {Gabarito} from "next/font/google";
 import React, {ReactNode} from "react";
-import SiteShell from "@/components/SiteShell";
 import {siteDescription, siteName, siteOpenGraph, siteOrigin, siteShareImage, siteTitle} from "@/lib/site";
 
 const gabarito = Gabarito({
@@ -49,7 +48,7 @@ export default function RootLayout({children}: { children: ReactNode }) {
         <body
             className={`antialiased flex flex-col min-h-screen transition-colors ${gabarito.className} ${gabarito.variable}`}
         >
-        <SiteShell>{children}</SiteShell>
+        {children}
         </body>
         </html>
     )

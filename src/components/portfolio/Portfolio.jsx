@@ -1,6 +1,6 @@
 "use client";
 import React,{useEffect,useState} from 'react';
-import {ArrowUpRight,Download} from 'lucide-react';
+import {ArrowUpRight,Download,X} from 'lucide-react';
 import {profile,career,skills} from './content/portfolio.js';
 import extras from './content/extras.json';
 import {HeroLight,OperationsMotion,useScrollMotion} from './Motion.jsx';
@@ -10,6 +10,7 @@ import CredentialCard from './CredentialCard.jsx';
 import {Header,Footer} from './SiteChrome.jsx';
 import BlogCard from '@/components/blog/BlogCard';
 import ContactForm from './ContactForm.jsx';
+import {getToolNote,toggleSelectedTool} from './cardInteraction';
 const external={target:'_blank',rel:'noopener noreferrer'};
 
 
@@ -86,7 +87,99 @@ function Journey(){const [expanded,setExpanded]=useState(null);return <section c
 
 function Education(){return <section className="education-section section wrap" id="education"><div className="section-heading" data-reveal><h2>Education</h2></div><div className="education-record" data-reveal><a className="education-icon" href={profile.education.url} {...external} aria-label="SLIIT website"><img src="/assets/companies/sliit-original.png" alt="SLIIT" width="72" height="90" loading="lazy"/></a><div><h3>{profile.education.degree}</h3><p><a href={profile.education.url} {...external}>{profile.education.school}</a></p></div><span className="education-date">{profile.education.date}</span></div></section>}
 
-function Skills(){return <section className="skills section wrap" id="skills"><div className="section-heading" data-reveal><h2>Favorite tools</h2><span className="section-note">Cloud, automation & observability</span></div><div className="tools-grid">{skills.map((skill,i)=><ToolCard skill={skill} index={i} key={skill.name}/>)}</div></section>}
+function Skills(){
+ const [selectedTool,setSelectedTool]=useState(null);
+ const [lastTool,setLastTool]=useState(null);
+ const noteRef=React.useRef(null);
+ const activeNote=selectedTool?getToolNote(selectedTool):null;
+ const renderedTool=selectedTool||lastTool;
+ const renderedSkill=renderedTool?skills.find(item=>item.name===renderedTool):null;
+ const renderedNote=renderedTool?getToolNote(renderedTool):null;
+
+ useEffect(()=>{
+  if(!selectedTool)return;
+  const onKeyDown=e=>{if(e.key==='Escape')setSelectedTool(null);};
+  document.addEventListener('keydown',onKeyDown);
+  return()=>document.removeEventListener('keydown',onKeyDown);
+ },[selectedTool]);
+
+ useEffect(()=>{
+  if(!selectedTool||!noteRef.current)return;
+  const timer=setTimeout(()=>{
+   const el=noteRef.current;
+   if(!el)return;
+   const rect=el.getBoundingClientRect();
+   if(rect.bottom>window.innerHeight-16||rect.top<90){
+    el.scrollIntoView({
+     behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',
+     block:'nearest'
+    });
+   }
+  },140);
+  return()=>clearTimeout(timer);
+ },[selectedTool]);
+
+ function handleSelect(name){
+  const next=toggleSelectedTool(selectedTool,name);
+  if(next)setLastTool(next);
+  setSelectedTool(next);
+ }
+
+ return (
+  <section className="skills section wrap" id="skills">
+   <div className="section-heading" data-reveal>
+    <h2>Favorite tools</h2>
+    <span className="section-note">Cloud, automation &amp; observability · Select a tool for context</span>
+   </div>
+   <div className="tools-grid">
+    {skills.map((skill,i)=>(
+     <ToolCard
+      skill={skill}
+      index={i}
+      key={skill.name}
+      selected={selectedTool===skill.name}
+      onSelect={handleSelect}
+     />
+    ))}
+   </div>
+   <div
+    ref={noteRef}
+    id="tool-production-note"
+    className={`tool-note-drawer ${activeNote?'is-open':''}`}
+    aria-live="polite"
+    aria-hidden={!activeNote}
+    inert={!activeNote}
+   >
+    <div className="tool-note-inner">
+     {renderedNote&&renderedSkill&&(
+      <div className="tool-note-card" key={renderedNote.name}>
+       <div className={`tool-note-mark ${renderedSkill.name==='ServiceNow'?'tool-note-mark-wide':''}`} aria-hidden="true">
+        <img src={renderedSkill.logo} alt="" width="30" height="30"/>
+       </div>
+       <div className="tool-note-copy">
+        <div className="tool-note-header">
+         <h3>{renderedNote.name}</h3>
+         <span className="tool-note-meta">
+          {renderedNote.category} · {renderedNote.roles.join(' · ')}
+         </span>
+        </div>
+        <p>{renderedNote.summary}</p>
+       </div>
+       <button
+        type="button"
+        className="tool-note-close"
+        aria-label={`Close ${renderedNote.name} context`}
+        onClick={()=>setSelectedTool(null)}
+       >
+        <X size={16} aria-hidden="true"/>
+       </button>
+      </div>
+     )}
+    </div>
+   </div>
+  </section>
+ );
+}
 
 function Credentials(){return <section className="credentials section wrap" id="credentials"><div className="section-heading" data-reveal><div><p className="kicker">KNOWLEDGE CREDENTIALS</p><h2>Certifications</h2></div></div><div className="credential-grid">{extras.credentials.map((credential,i)=><CredentialCard credential={credential} index={i} key={credential.title}/>)}</div></section>}
 

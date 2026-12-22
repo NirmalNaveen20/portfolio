@@ -28,7 +28,7 @@ html:is(.dark,.light) .portfolio-page .site-header {backdrop-filter:blur(24px) s
 .portfolio-page .theme-switch:hover {background:var(--folio-glow)}
 .portfolio-page .site-header.compact-header {width:min(274px,calc(100% - 24px))}
 html:is(.dark,.light) .portfolio-page :is(.site-header nav a,.career-team,.credential-verify,.journal-read,.intro-about,.footer-top,.kicker,.journal-prose a,.journal-results button) {color:var(--folio-blue)}
-html:is(.dark,.light) .portfolio-page :is(.tool-card h3,.credential-card h3,.contact-field label,.contact-budget legend,.closing-title,.journal-contents summary,.journal-prose strong,.journal-prose h2,.journal-prose h3,.journal-prose h4) {color:var(--folio-ink)}
+html:is(.dark,.light) .portfolio-page :is(.tool-card h3,.tool-card .tool-name,.credential-card h3,.contact-field label,.contact-budget legend,.closing-title,.journal-contents summary,.journal-prose strong,.journal-prose h2,.journal-prose h3,.journal-prose h4) {color:var(--folio-ink)}
 html:is(.dark,.light) .portfolio-page :is(.operations-topic,.role-line,.closing-title>span:last-child,.editorial-index h1 span,.journal-byline,.journal-meta,.journal-deck,.journal-prose,.journal-prose p,.journal-contents a,.journal-filters legend) {color:var(--folio-copy)}
 html:is(.dark,.light) .portfolio-page :is(.contact-field input,.contact-field textarea,.contact-field select,.contact-budget-option>span,.journal-search,.journal-sort select,.journal-filters button,.journal-card,.journal-pagination button,.journal-contents details) {
  background:var(--folio-card);color:var(--folio-ink);border-color:var(--folio-line)
@@ -55,7 +55,7 @@ html.dark .portfolio-page .intro-links .ink-pill {background:var(--folio-tint);c
 }
 
 /* Shared control finish, including the compact navigation controls. */
-html:is(.light,.dark) .portfolio-page :is(.glass-action,.site-header .header-connect,.contact-submit,.browse-articles,button:not(.menu-toggle,.journey-trigger),.footer-top,.journal-pagination a) {
+html:is(.light,.dark) .portfolio-page :is(.glass-action,.site-header .header-connect,.contact-submit,.browse-articles,button:not(.menu-toggle,.journey-trigger,.tool-card,.tool-note-close),.footer-top,.journal-pagination a) {
  color:#f3f7fa;
  background:linear-gradient(155deg,#434b54e8 0%,#242d38f5 42%,#162536f7 100%);
  border:1px solid #8194a66b;
@@ -63,7 +63,7 @@ html:is(.light,.dark) .portfolio-page :is(.glass-action,.site-header .header-con
  box-shadow:inset 0 1px 1px #ffffff38,inset 0 -1px 2px #a7d4f81c,0 2px 5px #10182012;
  backdrop-filter:blur(12px);
 }
-html:is(.light,.dark) .portfolio-page :is(.glass-action,.site-header .header-connect,.contact-submit,.browse-articles,button:not(.menu-toggle,.journey-trigger),.footer-top):is(:hover,:focus-visible):not(:disabled) {
+html:is(.light,.dark) .portfolio-page :is(.glass-action,.site-header .header-connect,.contact-submit,.browse-articles,button:not(.menu-toggle,.journey-trigger,.tool-card,.tool-note-close),.footer-top):is(:hover,:focus-visible):not(:disabled) {
  background:linear-gradient(145deg,#465768,#233c50);color:white;border-color:#8eaac0;
 }
 .portfolio-page .glass-action {padding:0 19px}
@@ -554,3 +554,281 @@ html.dark .service-art {filter:brightness(.83) saturate(.8)}
  gap: 8px 24px;
  margin-top: 22px;
 }
+
+/* Tactile 3D tilt, specular sheen, and interactive production context for Tools & Certifications. */
+.portfolio-page .tool-card {
+ width: 100%;
+ padding: 0;
+ text-align: center;
+ transform: perspective(860px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateZ(0);
+ transition: transform .36s cubic-bezier(.16, 1, .3, 1), border-color .22s ease, box-shadow .22s ease, background-color .22s ease;
+ will-change: transform;
+}
+.portfolio-page .tool-card.tool-active {
+ transition: transform .12s cubic-bezier(.16, 1, .3, 1), border-color .2s ease, box-shadow .2s ease;
+}
+.portfolio-page .tool-card:hover {
+ box-shadow: 0 10px 26px #0a141c14, inset 0 1px 0 #ffffff24;
+}
+html.dark .portfolio-page .tool-card:hover {
+ box-shadow: 0 12px 28px #0000004d, inset 0 1px 0 #ffffff1c;
+}
+.portfolio-page .tool-card:active {
+ transform: perspective(860px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(.972);
+ transition-duration: .1s;
+}
+.portfolio-page .tool-card .tool-name {
+ position: relative;
+ z-index: 1;
+ font-size: 12px;
+ font-weight: 450;
+ letter-spacing: 0;
+ line-height: 1.3;
+ transition: color .2s ease, transform .2s cubic-bezier(.16, 1, .3, 1);
+}
+.portfolio-page .tool-card img {
+ transition: transform .24s cubic-bezier(.16, 1, .3, 1), opacity .2s ease;
+}
+.portfolio-page .tool-card:hover img,
+.portfolio-page .tool-card.tool-selected img {
+ transform: translateY(-3px) scale(1.07);
+ opacity: 1;
+}
+.portfolio-page .tool-card:hover .tool-name,
+.portfolio-page .tool-card.tool-selected .tool-name {
+ transform: translateY(-1px);
+}
+html:is(.light,.dark) .portfolio-page .tool-card.tool-selected {
+ border-color: var(--folio-blue);
+ background: linear-gradient(155deg, var(--folio-tint), var(--finish-panel) 72%);
+ box-shadow: 0 0 0 1px color-mix(in srgb, var(--folio-blue) 35%, transparent), 0 12px 28px color-mix(in srgb, var(--folio-blue) 16%, transparent);
+}
+html:is(.light,.dark) .portfolio-page .tool-card.tool-selected .tool-name {
+ color: var(--folio-blue);
+ font-weight: 600;
+}
+.portfolio-page .tool-card::after {
+ content: "";
+ position: absolute;
+ left: 26%;
+ right: 26%;
+ bottom: 7px;
+ height: 2px;
+ border-radius: 2px;
+ background: var(--folio-blue);
+ opacity: 0;
+ transform: scaleX(.35);
+ transition: opacity .22s ease, transform .26s cubic-bezier(.16, 1, .3, 1);
+ pointer-events: none;
+ z-index: 2;
+}
+.portfolio-page .tool-card.tool-selected::after {
+ opacity: .9;
+ transform: scaleX(1);
+}
+
+/* Specular light sweep tracking pointer across tool and credential cards. */
+.portfolio-page .card-sheen {
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ z-index: 1;
+ opacity: 0;
+ border-radius: inherit;
+ background: radial-gradient(circle 190px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 255, 255, .22), rgba(114, 188, 240, .1) 42%, transparent 72%);
+ transition: opacity .28s ease;
+}
+html.dark .portfolio-page .card-sheen {
+ background: radial-gradient(circle 210px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(164, 216, 255, .14), rgba(0, 153, 255, .06) 44%, transparent 74%);
+}
+.portfolio-page :is(.tool-card, .credential-card).tool-active .card-sheen {
+ opacity: 1;
+}
+
+/* Tactile Certification Card 3D tilt, elevated badge float, and arrow glide. */
+.portfolio-page .credential-card {
+ transform: perspective(980px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateZ(0);
+ transition: transform .36s cubic-bezier(.16, 1, .3, 1), border-color .22s ease, box-shadow .24s ease, background-color .22s ease;
+ will-change: transform;
+}
+.portfolio-page .credential-card.tool-active {
+ transition: transform .13s cubic-bezier(.16, 1, .3, 1), border-color .22s ease, box-shadow .24s ease;
+}
+.portfolio-page .credential-card:hover {
+ border-color: color-mix(in srgb, var(--folio-blue) 45%, var(--finish-edge));
+ box-shadow: 0 14px 32px #0b162014, inset 0 1px 0 #ffffff28;
+}
+html.dark .portfolio-page .credential-card:hover {
+ box-shadow: 0 16px 36px #00000058, inset 0 1px 0 #b8dcff1a;
+}
+.portfolio-page .credential-card:active {
+ transform: perspective(980px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(.985);
+ transition-duration: .1s;
+}
+.portfolio-page .credential-card .credential-art img {
+ transition: transform .28s cubic-bezier(.16, 1, .3, 1), filter .28s ease;
+}
+.portfolio-page .credential-card:hover .credential-art img,
+.portfolio-page .credential-card:focus-visible .credential-art img {
+ transform: translateY(-7px) scale(1.06);
+ filter: drop-shadow(0 12px 18px rgba(14, 34, 52, .22));
+}
+html.dark .portfolio-page .credential-card:hover .credential-art img,
+html.dark .portfolio-page .credential-card:focus-visible .credential-art img {
+ filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .55));
+}
+.portfolio-page .credential-verify-icon {
+ transition: transform .2s cubic-bezier(.16, 1, .3, 1);
+}
+.portfolio-page .credential-card:hover .credential-verify-icon,
+.portfolio-page .credential-card:focus-visible .credential-verify-icon {
+ transform: translate(3px, -3px);
+}
+
+/* Smooth expandable production context panel below Favorite Tools. */
+.portfolio-page .tool-note-drawer {
+ display: grid;
+ grid-template-rows: 0fr;
+ opacity: 0;
+ margin-top: 0;
+ transition: grid-template-rows .36s cubic-bezier(.16, 1, .3, 1), opacity .24s ease, margin-top .32s cubic-bezier(.16, 1, .3, 1);
+}
+.portfolio-page .tool-note-drawer.is-open {
+ grid-template-rows: 1fr;
+ opacity: 1;
+ margin-top: 18px;
+}
+.portfolio-page .tool-note-inner {
+ min-height: 0;
+ overflow: hidden;
+}
+.portfolio-page .tool-note-card {
+ display: grid;
+ grid-template-columns: auto minmax(0, 1fr) auto;
+ align-items: start;
+ gap: 18px;
+ padding: 20px 22px;
+ border-radius: 14px;
+ border: 1px solid var(--finish-edge);
+ background: var(--finish-panel);
+ box-shadow: 0 8px 24px #0b16200c, inset 0 1px 0 #ffffff18;
+ animation: tool-note-enter .24s cubic-bezier(.16, 1, .3, 1);
+}
+@keyframes tool-note-enter {
+ from { opacity: 0; transform: translateY(6px); }
+ to { opacity: 1; transform: none; }
+}
+.portfolio-page .tool-note-mark {
+ display: grid;
+ place-items: center;
+ width: 48px;
+ height: 48px;
+ border-radius: 11px;
+ background: var(--finish-well);
+ border: 1px solid var(--finish-edge);
+ flex-shrink: 0;
+}
+.portfolio-page .tool-note-mark img {
+ width: 26px;
+ height: 26px;
+ object-fit: contain;
+}
+.portfolio-page .tool-note-mark-wide img {
+ width: 38px;
+ height: 20px;
+}
+html.light .portfolio-page .tool-note-mark img {
+ filter: brightness(0) saturate(100%);
+ opacity: .85;
+}
+html.dark .portfolio-page .tool-note-mark img {
+ filter: grayscale(1) brightness(1.45);
+ opacity: .95;
+}
+html.dark .portfolio-page .tool-note-mark-wide img {
+ filter: brightness(0) invert(.92);
+}
+.portfolio-page .tool-note-copy {
+ min-width: 0;
+ display: grid;
+ gap: 6px;
+}
+.portfolio-page .tool-note-header {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: baseline;
+ gap: 4px 12px;
+}
+.portfolio-page .tool-note-header h3 {
+ font-size: 16px;
+ font-weight: 600;
+ letter-spacing: -.02em;
+ color: var(--folio-ink);
+ margin: 0;
+}
+.portfolio-page .tool-note-meta {
+ font-size: 12px;
+ line-height: 1.5;
+ color: var(--folio-blue);
+ font-weight: 500;
+}
+.portfolio-page .tool-note-copy p {
+ font-size: 14px;
+ line-height: 1.65;
+ color: var(--folio-copy);
+ max-width: 74ch;
+ margin: 0;
+}
+.portfolio-page .tool-note-close {
+ display: grid;
+ place-items: center;
+ width: 40px;
+ height: 40px;
+ border-radius: 10px;
+ color: var(--folio-copy);
+ border: 1px solid transparent;
+ background: transparent;
+ transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+}
+.portfolio-page .tool-note-close:hover,
+.portfolio-page .tool-note-close:focus-visible {
+ color: var(--folio-ink);
+ background: var(--finish-well);
+ border-color: var(--finish-edge);
+}
+
+@media (max-width: 700px) {
+ .portfolio-page .tool-card .tool-name { font-size: 11px; }
+ .portfolio-page .tool-note-card {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 14px;
+  padding: 16px;
+ }
+ .portfolio-page .tool-note-mark { display: none; }
+ .portfolio-page .tool-note-close { width: 44px; height: 44px; }
+}
+@media (hover: none), (pointer: coarse) {
+ .portfolio-page .tool-card,
+ .portfolio-page .credential-card {
+  transform: none;
+ }
+ .portfolio-page .card-sheen { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .portfolio-page .tool-card,
+ .portfolio-page .credential-card,
+ .portfolio-page .tool-card img,
+ .portfolio-page .credential-card .credential-art img,
+ .portfolio-page .credential-verify-icon,
+ .portfolio-page .tool-note-drawer,
+ .portfolio-page .tool-note-card {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+ }
+ .portfolio-page .card-sheen { display: none; }
+}
+html[data-motion=paused] .portfolio-page :is(.tool-card, .credential-card) {
+ transform: none !important;
+}
+
